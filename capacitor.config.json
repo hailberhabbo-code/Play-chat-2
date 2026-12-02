@@ -1,0 +1,12 @@
+{
+  "appId": "com.chatplay.app",
+  "appName": "ChatPlay",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

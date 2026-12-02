@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#075e54">
+  <title>ChatPlay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="conn-banner" class="hidden">Reconectando…</div>
+
+  <div id="app">
+    <!-- LOGIN -->
+    <section id="screen-login" class="screen active">
+      <form id="login-form" class="login-card" autocomplete="off">
+        <div class="logo">💬🎮</div>
+        <h1>ChatPlay</h1>
+        <p class="sub">Chatea y juega en tiempo real con tus amigos</p>
+        <label>Tu nombre
+          <input id="inp-name" maxlength="20" placeholder="Ej: Carlos" autocapitalize="words">
+        </label>
+        <label>Servidor
+          <input id="inp-server" placeholder="tu-servidor.onrender.com" autocapitalize="none" autocorrect="off" spellcheck="false">
+        </label>
+        <button id="btn-login" class="primary" type="submit">Entrar</button>
+        <p id="login-error" class="error"></p>
+      </form>
+    </section>
+
+    <!-- LISTA DE CHATS -->
+    <section id="screen-list" class="screen">
+      <header class="bar">
+        <h2>ChatPlay</h2>
+        <span id="me-label" class="me-label"></span>
+        <button id="btn-logout" class="icon" title="Salir">⎋</button>
+      </header>
+      <ul id="contact-list" class="list"></ul>
+      <p id="empty-list" class="empty">Aún no hay otros usuarios.<br>Pídele a tu amigo que entre con su nombre 😉</p>
+    </section>
+
+    <!-- CHAT -->
+    <section id="screen-chat" class="screen">
+      <header class="bar">
+        <button id="btn-back" class="icon" title="Volver">←</button>
+        <div class="avatar" id="chat-avatar"></div>
+        <div class="title">
+          <div id="chat-name"></div>
+          <small id="chat-status"></small>
+        </div>
+        <button id="btn-games" class="icon" title="Juegos">🎮</button>
+      </header>
+      <div id="messages"></div>
+      <form id="composer" autocomplete="off">
+        <input id="inp-msg" placeholder="Escribe un mensaje" maxlength="2000">
+        <button class="send" type="submit" title="Enviar">➤</button>
+      </form>
+    </section>
+
+    <!-- JUEGO -->
+    <section id="screen-game" class="screen">
+      <header class="bar">
+        <button id="btn-game-exit" class="icon" title="Salir">←</button>
+        <div class="title">
+          <div id="game-title"></div>
+          <small id="game-sub"></small>
+        </div>
+      </header>
+      <div id="game-wrap">
+        <canvas id="game-canvas" width="400" height="600"></canvas>
+        <div id="game-overlay" class="overlay hidden"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Selector de juegos -->
+  <div id="modal-games" class="modal hidden">
+    <div class="sheet">
+      <h3>Jugar con <span id="games-with"></span></h3>
+      <ul id="games-list" class="games"></ul>
+      <button id="btn-games-close" class="secondary">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Invitación recibida -->
+  <div id="modal-invite" class="modal hidden">
+    <div class="sheet">
+      <h3 id="invite-title"></h3>
+      <div class="row">
+        <button id="btn-invite-no" class="secondary">Rechazar</button>
+        <button id="btn-invite-yes" class="primary">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="games/pong.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
