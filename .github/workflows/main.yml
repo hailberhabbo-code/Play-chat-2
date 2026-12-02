@@ -1,1 +1,55 @@
+name: Build APK
 
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Configurar URL del servidor
+        env:
+          SERVER_URL: ${{ vars.SERVER_URL }}
+        run: |
+          if [ -n "$SERVER_URL" ]; then
+            printf 'window.CONFIG = { SERVER_URL: %s };\n' "$(printf '%s' "$SERVER_URL" | jq -R .)" > www/config.js
+          fi
+
+      - name: Crear proyecto Android
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Ajustar teclado en AndroidManifest
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          grep -q windowSoftInputMode "$MANIFEST" || sed -i 's/<activity\b/<activity android:windowSoftInputMode="adjustResize"/' "$MANIFEST"
+
+      - name: Compilar APK (debug)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Subir APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: chatplay-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
